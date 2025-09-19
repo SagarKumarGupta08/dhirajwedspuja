@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shaadi Memories 💍</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+    
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      scroll-behavior: smooth;
+    }
+
+    /* Login Page Styling */
+    #login-page {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      flex-direction: column;
+      background: #0f172a;
+    }
+
+    .login-container {
+      background: rgba(30,41,59,0.85);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      max-width: 400px;
+      width: 90%;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 2.2rem;
+      color: #fbbf24;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      color: #38bdf8;
+      margin-bottom: 30px;
+      font-size: 1.5rem;
+    }
+    
+    .question {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      color: #e2e8f0;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .options button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(90deg, #38bdf8, #22d3ee);
+      color: #0f172a;
+      transition: 0.3s;
+    }
+
+    .options button:hover {
+      background: linear-gradient(90deg, #22d3ee, #38bdf8);
+    }
+    
+    .message {
+      margin-top: 20px;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .correct {
+      color: #10b981;
+    }
+
+    .wrong {
+      color: #ef4444;
+    }
+
+    .joke {
+      color: #fbbf24;
+    }
+
+    /* Main Content Styling (Initially Hidden) */
+    #main-content {
+      display: none;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px 30px;
+      background: rgba(30,41,59,0.85);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    }
+    nav .logo {
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: #fbbf24;
+      letter-spacing: 1px;
+      transition: 0.3s;
+    }
+    nav .logo:hover { color: #38bdf8; }
+
+    /* Sections */
+    section {
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    h2 {
+      text-align: center;
+      color: #fbbf24;
+      margin-bottom: 30px;
+      font-size: 2rem;
+    }
+
+    /* Video Gallery */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+      gap: 25px;
+    }
+    .video-card {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      position: relative;
+      transition: transform 0.3s;
+      background: #1e293b;
+    }
+    .video-card:hover { transform: scale(1.03); }
+    .video-card video { width: 100%; display: block; border-radius: 15px 15px 0 0; }
+    .video-card .title {
+      padding: 10px 15px;
+      font-weight: 600;
+      text-align: center;
+      color: #fbbf24;
+      font-size: 1rem;
+      background: #111827;
+      border-radius: 0 0 15px 15px;
+    }
+
+    /* Feedback Form */
+    form {
+      background: rgba(30,41,59,0.85);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      max-width: 500px;
+      margin: auto;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      background: rgba(255,255,255,0.05);
+      color: #e2e8f0;
+      transition: 0.3s;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      background: rgba(255,255,255,0.15);
+    }
+    button[type="submit"] {
+      width: 100%;
+      padding: 14px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(90deg, #fbbf24, #f59e0b);
+      color: #0f172a;
+      transition: 0.3s;
+    }
+    button[type="submit"]:hover { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+
+    /* Footer Styling */
+    .footer {
+      padding: 20px;
+      text-align: center;
+      color: #a0aec0;
+      font-size: 2rem;
+      background: #111827;
+      margin-top: 50px;
+    }
+    .footer-content {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .footer-content p {
+      margin: 0;
+    }
+
+    /* Responsive */
+    @media(max-width:600px){
+      .video-card .title { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="login-page">
+    <div class="login-container">
+      <div class="logo">💍 Shaadi Memories</div>
+      <h2>Login to View Videos</h2>
+      <div class="question">Who is smart?</div>
+      <div class="options">
+        <button onclick="checkAnswer('sagar')">Sagar</button>
+        <button onclick="checkAnswer('golu')">Golu</button>
+        <button onclick="checkAnswer('me')">Offcourse Me</button>
+      </div>
+      <div class="message" id="response-message"></div>
+    </div>
+    <div class="footer">
+      <div class="footer-content">
+        <p>Made❤️ by Sagar</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="main-content">
+    <nav>
+      <div class="logo">💍 Shaadi Memories</div>
+    </nav>
+
+    <section id="videos">
+      <h2>🎥 Wedding Videos</h2>
+      <div class="video-grid">
+
+        <div class="video-card">
+         <video controls controlslist="nodownload" src="https://www.dropbox.com/scl/fi/zwmpfrddoq2d306drfqwt/VTS_01_1.mp4?rlkey=e878s70qiwy8cekupon97iuoa&dl=1"></video>
+          <div class="title">Part 1</div>
+        </div>
+
+        <div class="video-card">
+         <video controls controlslist="nodownload" src="https://www.dropbox.com/scl/fi/eqdgxv6t4j3nhtm9b7na9/VTS_01_2.mp4?rlkey=u2shsb84f13uoz1kat2cavedn&dl=1"></video>
+          <div class="title">Part 2 </div>
+        </div>
+
+        <div class="video-card">
+         <video controls controlslist="nodownload" src="https://www.dropbox.com/scl/fi/aboa8yq418i0dtig3e8x9/VTS_01_3.mp4?rlkey=mgrqelxb6v86f6bi2n7uvv2nq&dl=1"></video>
+          <div class="title">Part 3</div>
+        </div>
+
+        <div class="video-card">
+         <video controls controlslist="nodownload" src="https://www.dropbox.com/scl/fi/4kdss9u9flr90z4dkj4qj/VTS_01_4.mp4?rlkey=ucj0l0rh4uxgvthynf2r13scw&dl=1"></video>
+          <div class="title">Part 4</div>
+        </div>
+
+        <div class="video-card">
+         <video controls controlslist="nodownload" src="https://www.dropbox.com/scl/fi/4ysvv9zy959o66x2bh59i/VTS_01_5.mp4?rlkey=zwcnewztcpqm1zbgl3hoksv43&dl=1"></video>
+          <div class="title">Part 5</div>
+        </div>
+
+        <div class="video-card">
+         <video controls controlslist="nodownload" src="https://www.dropbox.com/scl/fi/0ga1g89sgmyt5tp9f0828/VTS_01_6.mp4?rlkey=1j7nfnlm22eu7f4roen6p6yhp&dl=1"></video>
+          <div class="title">Part 6</div>
+        </div>
+
+        <div class="video-card">
+          <video controls controlslist="nodownload" src="https://www.dropbox.com/scl/fi/4xti1pg0xdh6o78gtp4uf/VID20250918220145.mp4?rlkey=hvvw2eu8ashqgdighks7punfg&st=ttit0tpx&dl=1"></video>
+          <div class="title">Groom Entry</div>
+        </div>
+
+        <div class="video-card">
+          <video controls controlslist="nodownload" src="https://www.dropbox.com/scl/fi/4xti1pg0xdh6o78gtp4uf/VID20250918220145.mp4?rlkey=hvvw2eu8ashqgdighks7punfg&st=ttit0tpx&dl=1"></video>
+          <div class="title">Dance Performances</div>
+        </div>
+
+        <div class="video-card">
+          <video controls controlslist="nodownload" src="https://www.dropbox.com/scl/fi/4xti1pg0xdh6o78gtp4uf/VID20250918220145.mp4?rlkey=hvvw2eu8ashqgdighks7punfg&st=ttit0tpx&dl=1"></video>
+          <div class="title">Cake Cutting</div>
+        </div>
+
+        <div class="video-card">
+          <video controls controlslist="nodownload" src="https://www.dropbox.com/scl/fi/4xti1pg0xdh6o78gtp4uf/VID20250918220145.mp4?rlkey=hvvw2eu8ashqgdighks7punfg&st=ttit0tpx&dl=1"></video>
+          <div class="title">Farewell Moments</div>
+        </div>
+        
+      </div>
+    </section>
+
+    <section id="feedback">
+      <h2>💌 Leave Your Feedback</h2>
+      <iframe src="https://whatsform.com/exXA1a" width="100%" height="600" frameborder="0"></iframe>
+    </section>
+    
+    <div class="footer">
+      <div class="footer-content">
+        <p>Made❤️ by Sagar</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function checkAnswer(answer) {
+      const messageElement = document.getElementById('response-message');
+      
+      messageElement.innerHTML = '';
+      messageElement.className = 'message';
+
+      if (answer === 'sagar') {
+        messageElement.textContent = 'Success!';
+        messageElement.classList.add('correct');
+        // Hide login page and show main content after a short delay
+        setTimeout(() => {
+          document.getElementById('login-page').style.display = 'none';
+          document.getElementById('main-content').style.display = 'block';
+        }, 500); 
+      } else if (answer === 'golu') {
+        messageElement.textContent = 'Wrong answer.';
+        messageElement.classList.add('wrong');
+      } else if (answer === 'me') {
+        messageElement.textContent = 'Nice joke 😂';
+        messageElement.classList.add('joke');
+      }
+    }
+  </script>
+
+</body>
+</html>
